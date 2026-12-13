@@ -1,0 +1,24 @@
+[data-testid="stMainBlockContainer"] {max-width: 85rem; padding-top: 2.5rem; padding-bottom: 4rem;}
+[data-testid="stMetric"] {border: 1px solid var(--st-border-color, #91999e70); border-radius: 12px; padding: .8rem 1rem; height:100%;}
+[data-testid="stMetricLabel"] {font-weight: 600;}
+[data-testid="stMetricValue"] {font-size:clamp(1.45rem, 2.6vw, 2.1rem); font-weight:650; font-variant-numeric:tabular-nums;}
+[data-testid="stImage"] img {border-radius:10px;}
+[data-testid="stTabs"] [role="tab"] {font-weight:600;}
+.project-cover {display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,4rem); align-items:center; padding:clamp(1.5rem,4vw,3.25rem); border-radius:18px; color:white;}
+.project-cover * {box-sizing:border-box;}
+.project-cover .credit {color:#c6e1d9; margin:0 0 .85rem; font-size:.78rem; font-weight:650; letter-spacing:.075em; text-transform:uppercase;}
+.project-cover h1 {color:#fff; font-size:clamp(2.25rem,4vw,3.75rem); letter-spacing:-.045em; line-height:1.02; margin:0; padding:0; font-weight:650;}
+.project-cover .summary {color:#eef4f2; font-size:1.02rem; line-height:1.55; margin:1rem 0 0; max-width:45ch;}
+@media(max-width:760px) {
+ [data-testid="stMainBlockContainer"] {padding:3.4rem 1rem 2rem;}
+ .project-cover {grid-template-columns:1fr;gap:1.2rem;border-radius:12px;}
+ .st-key-summary [data-testid="stHorizontalBlock"] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;}
+ .st-key-summary [data-testid="stColumn"] {min-width:0;width:100%;}
+}
+.project-cover {background:linear-gradient(110deg,#18362b,#304a35);grid-template-columns:1fr 1fr;}
+.project-cover h1 {font-family:"STIX Two Text",Georgia,serif;font-weight:normal;}
+.specimens {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;}
+.specimens figure {margin:0;overflow:hidden;background:#f4f0df;border:4px solid #f4f0df;border-radius:4px;}
+.specimens img {display:block;width:100%;aspect-ratio:1;object-fit:cover;}
+.specimens figcaption {font-family:"STIX Two Text",Georgia,serif;font-size:clamp(.74rem,1.15vw,1rem);font-style:italic;color:#27372b;padding:.3rem 0 .08rem;text-align:center;}
+@media(max-width:760px) {.project-cover {grid-template-columns:1fr;} .specimens {max-width:26rem;}}
