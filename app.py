@@ -101,7 +101,27 @@ def show_results(images, results, probabilities):
                     else f" · Actual species: {row['actual_species']}"
                 )
             st.caption(caption)
-    st.dataframe(results, width="stretch", hide_index=True, height=280)
+    st.dataframe(
+        results,
+        column_config={
+            "filename": "File name",
+            "actual_species": "Dataset label",
+            "prediction": "Top match",
+            "confidence": st.column_config.NumberColumn("Confidence", format="percent"),
+            "second_choice": "Second match",
+            "second_confidence": st.column_config.NumberColumn("Second score", format="percent"),
+            "third_choice": "Third match",
+            "third_confidence": st.column_config.NumberColumn("Third score", format="percent"),
+            "correct": "Correct",
+        },
+        width="stretch",
+        hide_index=True,
+        height=280,
+    )
+    st.caption(
+        "The table shows the top three matches per photo. The CSV stores confidence scores "
+        "as decimals between 0 and 1. Select an image below to compare its five highest scores."
+    )
 
     # Prefix filenames so duplicate upload names remain individually selectable.
     options = [f"{index}. {name}" for index, (name, _) in enumerate(images, start=1)]

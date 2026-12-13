@@ -35,6 +35,16 @@ In **Classify images**, select **Try 8 sample images** to classify eight labeled
 
 The sample gallery draws from the labeled image collection. Use the notebook’s stratified validation results to assess performance. The **Training results** and **Error analysis** tabs show how the learning curves and per-species results vary.
 
+### Reading the predictions
+
+The gallery previews up to eight images. **Download predictions (CSV)** saves one row per image in `butterfly_predictions.csv`, including the three highest-scoring species. Select a filename below the table to compare the top five candidates.
+
+| CSV field | Meaning |
+| --- | --- |
+| `filename`, `prediction`, `confidence` | Original filename, top species and its softmax score. A score of 0.82 appears as 82% in the app. |
+| `second_choice`, `third_choice` | Alternative species, paired with `second_confidence` and `third_confidence`. |
+| `actual_species`, `correct` | Available for labeled samples. These show the reference species and whether the top match agrees with it. |
+
 ## Research files
 
 | File | Contents |
