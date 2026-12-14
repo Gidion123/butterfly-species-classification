@@ -806,6 +806,8 @@ The Streamlit app loads the saved model directly from the project directory. The
 butterfly_cnn/
 ├── app.py
 ├── lib/
+├── ui/
+├── tests/
 ├── .streamlit/config.toml
 ├── Assignment_CNN_Butterfly_ Classification.ipynb
 ├── best_model_butterfly.keras

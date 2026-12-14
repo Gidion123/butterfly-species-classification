@@ -22,3 +22,18 @@
 .specimens img {display:block;width:100%;aspect-ratio:1;object-fit:cover;}
 .specimens figcaption {font-family:"STIX Two Text",Georgia,serif;font-size:clamp(.74rem,1.15vw,1rem);font-style:italic;color:#27372b;padding:.3rem 0 .08rem;text-align:center;}
 @media(max-width:760px) {.project-cover {grid-template-columns:1fr;} .specimens {max-width:26rem;}}
+
+/* Keep status independent of confidence, including in the dark theme. */
+.prediction-caption {line-height:1.35; overflow-wrap:anywhere;}
+.prediction-meta {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.4rem;}
+.prediction-meta .confidence {font-size:.82rem; font-variant-numeric:tabular-nums; opacity:.85;}
+.prediction-meta .verdict {display:inline-flex; align-items:center; border-radius:99px; padding:.22rem .65rem; font-size:.83rem; font-weight:650;}
+.prediction-meta .is-correct {background:#dcf5e6; color:#075a37;}
+.prediction-meta .is-incorrect {background:#ffe3df; color:#a52220;}
+.prediction-caption .species-name {font-size:1.1rem; font-weight:650; margin-top:.45rem;}
+.prediction-caption .reference {font-size:.87rem; margin-top:.18rem;}
+.st-key-prediction-gallery [data-testid="stImage"] img {aspect-ratio:1; object-fit:contain;}
+@media (min-width:560px) and (max-width:1020px) {
+  .st-key-prediction-gallery [data-testid="stHorizontalBlock"] {display:grid; grid-template-columns:repeat(2,minmax(0,1fr));}
+  .st-key-prediction-gallery [data-testid="stColumn"] {min-width:0; width:100%;}
+}

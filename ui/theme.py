@@ -87,7 +87,7 @@ def chart(fig: go.Figure, height: int | None = None, **kw) -> None:
 def render_header() -> None:
     from base64 import b64encode
 
-    from .paths import BUTTERFLY_TRAIN_DIR
+    from lib.paths import BUTTERFLY_TRAIN_DIR
 
     # Labels match the corresponding rows in Training_set.csv.
     specimens = []

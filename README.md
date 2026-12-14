@@ -29,9 +29,14 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-In **Classify images**, select **Try 8 sample images** to classify eight labeled samples, or upload your own JPG, PNG or WebP images. For the sampled images, the gallery shows each prediction, confidence and whether it matched the dataset label. The selector below the results table shows the top five candidates for one image.
+In **Classify images**, choose **Try 8 sample images** to review labeled photos. The gallery and the table compare each top prediction with the dataset label.
 
-![Eight sample predictions from a live app run, including predicted species, confidence scores and the original labels for mismatches](docs/images/predictions.png)
+- A green **✓ Correct** badge marks a match.
+- A red **✕ Incorrect** badge marks a mismatch. The card shows the actual species below the prediction.
+
+![Eight sample predictions with green Correct badges and a red Incorrect badge on a Monarch misclassified as a Cairns Birdwing](docs/images/predictions.png)
+
+The **confidence** percentage is the model’s score for its top prediction. A low score can still be correct. In this example, the model identified a Copper Tail at 41% confidence. When you upload your own JPG, PNG or WebP photos, the app shows predictions and scores without correctness badges because no reference labels are available.
 
 The sample gallery draws from the labeled image collection. Use the notebook’s stratified validation results to assess performance. The **Training results** and **Error analysis** tabs show how the learning curves and per-species results vary.
 
@@ -63,3 +68,19 @@ python -m jupyterlab "Assignment_CNN_Butterfly_ Classification.ipynb"
 ```
 
 Notebook SHA-256: `47acd242532ee0cdfeb6e46bd38558f8b028229a05316eaadbcf5eda6f8fa7ab`.
+
+## Code organization and tests
+
+[`app.py`](app.py) configures the page and connects the tabs. The [`ui/`](ui/) package owns Streamlit widgets, session state and charts. The [`lib/`](lib/) package can run without a Streamlit session.
+
+- [Image preparation](lib/images.py) reads available samples and converts each photo to a 128 × 128 RGB tensor.
+- [Model loading](lib/model.py) restores the CNN. [Classification](lib/butterfly.py) ranks scores using the [training class order](lib/species.py).
+- [Research data](lib/research.py) supplies the training curves and error analysis independently of the classifier.
+
+Run the [test suite](tests/) from the project directory with the app environment active.
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests check the saved CNN against a bundled photo, validate the species order and exercise the sample gallery, correctness badges, unlabeled photos, invalid uploads and research controls. They use the included photos and do not retrain the network.
